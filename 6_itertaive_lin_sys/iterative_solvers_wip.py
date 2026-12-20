@@ -24,16 +24,16 @@ def jacobi(A,b,x,tol=1e-10,max_it=1000):
        raise ValueError('Method not applicable')
     
     errs = []
-    N = M - ???
+    N = M - A
          
     for iters in range(0,max_it):
         
         x_old = x.copy()
-        ??? = solve(M,??? + b)
+        x = solve(M,(N@x_old) + b)
         
         errs.append(np.linalg.norm(x-x_old,2)/np.linalg.norm(x,2))
         
-        if errs[???] < tol:
+        if errs[-1] < tol:
             
             return x, np.array(errs), iters
         
